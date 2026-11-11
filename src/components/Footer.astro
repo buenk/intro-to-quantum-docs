@@ -3,8 +3,9 @@
 // Starlight's default footer (pagination etc.), then the copyright notice shown on every page.
 import Default from '@astrojs/starlight/components/Footer.astro';
 import PageSources from './PageSources.astro';
+import { absoluteUrl, hasMarkdown, markdownUrl } from '../llms';
 
-const { data } = Astro.locals.starlightRoute.entry;
+const { data, id } = Astro.locals.starlightRoute.entry;
 ---
 
 {data.sources?.length ? <PageSources sources={data.sources} exercisesLink={data.exercisesLink} polished={data.polished} /> : null}
@@ -12,4 +13,7 @@ const { data } = Astro.locals.starlightRoute.entry;
 <p class="qd-notice" data-pagefind-ignore>
 	Unofficial student transcription of the lecture notes and exercise sheets by Maris Ozols. Not
 	endorsed by the lecturer or the university. Contact: <a href="mailto:ezrabuenk@gmail.com">ezrabuenk@gmail.com</a>.
+</p>
+<p class="qd-notice qd-notice--llm" data-pagefind-ignore>
+	For AI assistants: {hasMarkdown(id) && <><a href={markdownUrl(id)}>this page as Markdown</a> · </>}<a href={absoluteUrl('llms.txt')}>llms.txt</a> (index) · <a href={absoluteUrl('llms-full.txt')}>llms-full.txt</a> (all pages in one file)
 </p>

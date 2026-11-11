@@ -23,6 +23,9 @@ const base = process.env.BASE_PATH ?? (repo && !isUserSite ? `/${repo}` : '/');
 const repoUrl =
 	process.env.REPO_URL ?? (owner && repo ? `https://github.com/${owner}/${repo}` : 'https://github.com/buenk/intro-to-quantum-docs');
 
+// Index of the plain-Markdown versions of the pages, for LLMs (src/llms.ts).
+const llmsTxtUrl = new URL('llms.txt', new URL(base.replace(/\/?$/, '/'), site)).href;
+
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 // Libron (OFL, https://github.com/nicoverbruggen/libron), self-hosted from src/assets/fonts/libron.
@@ -110,6 +113,8 @@ export default defineConfig({
 			},
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
 			lastUpdated: false,
+			// Makes the theme's "Copy page" button copy plain Markdown (src/llms-route.ts).
+			routeMiddleware: './src/llms-route.ts',
 			pagination: true,
 			plugins: [
 				starlightThemeBlack({
@@ -123,7 +128,7 @@ export default defineConfig({
 					sidebar: { useDropdowns: true },
 					docs: {
 						showMarkdownActions: {
-							prompt: "I'm reading these lecture notes on quantum computing: {url}\nHelp me understand them. Be ready to explain concepts, work through examples, or check my reasoning.",
+							prompt: `I'm reading these lecture notes on quantum computing: {url}\nA plain-Markdown version of every page (with the math as LaTeX) is listed at ${llmsTxtUrl}\nHelp me understand them. Be ready to explain concepts, work through examples, or check my reasoning.`,
 							agents: { chatgpt: true, claude: true, v0: false, scira: false },
 						},
 					},

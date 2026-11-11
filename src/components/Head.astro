@@ -3,11 +3,15 @@
 // headings), Libron (reading text) and Geist Mono (code) instead of Geist Sans. Registered by the `qdocs-head` plugin in
 // astro.config.mjs, after the theme plugin.
 import { Font } from 'astro:assets';
+import { absoluteUrl, hasMarkdown, markdownUrl } from '../llms';
 
-const { head } = Astro.locals.starlightRoute;
+const { head, entry } = Astro.locals.starlightRoute;
 ---
 
 {head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+{/* Plain-Markdown versions for LLMs and AI assistants (src/llms.ts). */}
+{hasMarkdown(entry.id) && <link rel="alternate" type="text/markdown" href={markdownUrl(entry.id)} title="This page as Markdown" />}
+<link rel="alternate" type="text/plain" href={absoluteUrl('llms.txt')} title="llms.txt" />
 <Font cssVariable="--font-space-grotesk" preload />
 <Font cssVariable="--font-libron" preload />
 <Font cssVariable="--font-geist-mono" />

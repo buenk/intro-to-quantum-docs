@@ -434,6 +434,12 @@ footer .meta:not(:has(*)) { display: none; }
 	text-underline-offset: 2px;
 }
 .qd-notice a:hover { color: var(--sl-color-white); }
+/* Links to the Markdown versions for LLMs, directly under the notice. */
+.qd-notice--llm {
+	margin-top: 0.25rem;
+	padding-top: 0;
+	border-top: none;
+}
 
 /* ---------- Mobile menu (starlight-theme-black's MobileNav) ----------
    The theme sets every entry at 1.25rem, so long topic titles filled the screen edge to edge and

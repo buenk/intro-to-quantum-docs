@@ -102,6 +102,19 @@ sources: [{ "lecture": 1, "pages": "9-14" }]        # or { "sheet": 4, "pages": 
 exercisesLink: "/exercises/foundations/#qubits-and-the-bloch-sphere"   # optional
 ```
 
+## Markdown versions for LLMs
+
+So that ChatGPT, Claude and other assistants can read the notes (rendered KaTeX is unreadable
+for them), the build also publishes plain Markdown with the math as LaTeX
+([`src/llms.ts`](src/llms.ts)):
+
+- `/llms.txt`: an index of all pages ([llmstxt.org](https://llmstxt.org) format), with notes on the LaTeX macros;
+- `/llms-full.txt`: every page in reading order, in one file;
+- `/notes/<topic>.md`, `/exercises/<part>.md`, …: each page on its own, next to its HTML page.
+
+Each page links to these in its `<head>` and its footer, and the "Copy page" button copies the
+same Markdown.
+
 ## Theme and fonts
 
 - Theme: [`starlight-theme-black`](https://github.com/adrian-ub/starlight-theme-black). Its
